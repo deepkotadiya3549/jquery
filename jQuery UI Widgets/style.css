@@ -1,0 +1,17 @@
+    body { 
+        font-family: Arial; 
+        padding: 20px; 
+    }
+    .custom-datepicker .ui-datepicker {
+      background: #f9f9f9;
+      border: 2px solid #007bff;
+      border-radius: 10px;
+    }
+    .custom-autocomplete .ui-menu-item-wrapper {
+      padding: 5px 10px;
+    }
+    .custom-autocomplete .ui-state-active {
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+    }

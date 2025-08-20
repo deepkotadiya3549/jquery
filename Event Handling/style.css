@@ -1,0 +1,13 @@
+        #box {
+            width: 200px;
+            height: 100px;
+            background-color: lightblue;
+            display: none; 
+            margin-top: 10px;
+            text-align: center;
+            line-height: 100px;
+        }
+        #hoverText {
+            color: green;
+            font-weight: bold;
+        }

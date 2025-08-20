@@ -1,0 +1,11 @@
+    #box {
+      width: 150px;
+      height: 150px;
+      background: orange;
+      display: none; 
+      margin: 10px;
+      position: relative;
+    }
+    button {
+      margin: 5px;
+    }

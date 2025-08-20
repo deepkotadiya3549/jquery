@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Validation with jQuery + AJAX</title>
+  <style>
+    input {
+      margin-bottom: 10px;
+      display: block;
+      padding: 8px;
+      border: 1px solid #ccc;
+    }
+    input.error-input {
+      border-color: red;
+      
+    }
+
+    
+  </style>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <h2>Simple Form</h2>
+
+  <form id="myForm">
+    <label for="">Enter Name</label>
+    <input type="text" id="name" placeholder="Enter your name" />
+    <label for="">Enter E-mail</label>
+    <input type="text" id="email" placeholder="Enter your email" />
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="responseMsg"></div>
+
+  <script>
+    $(document).ready(function () {
+      $("#myForm").submit(function (event) {
+        event.preventDefault(); // Prevent default form submission
+
+        // Clear previous messages
+        $("#responseMsg").text("");
+        $("input").removeClass("error-input");
+
+        // Get values
+        var name = $("#name").val().trim();
+        var email = $("#email").val().trim();
+        var isValid = true;
+
+        // Validation
+        if (name === "") {
+          $("#name").val("").addClass("error-input").attr("placeholder", "Name is required" );
+          isValid = false;
+        }
+
+        // Basic email pattern
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email === "" || !emailPattern.test(email)) {
+          $("#email").val("").addClass("error-input").attr("placeholder", "Valid email required");
+          isValid = false;
+        }
+
+        // If valid, send AJAX request
+        if (isValid) {
+          $("#responseMsg").html("<p style='color:blue;'>Submitting...</p>");
+          $.ajax({
+            url: "https://jsonplaceholder.typicode.com/posts", // Fake API
+            type: "POST",
+            data: { name: name, email: email },
+            success: function (response) {
+              $("#responseMsg").html("<p style='color:green;'>Form submitted successfully!</p>");
+              $("#myForm")[0].reset(); // Clear form
+              $("input").attr("placeholder", ""); // Clear placeholder
+            },
+            error: function () {
+              $("#responseMsg").html("<p style='color:red;'>Error submitting form</p>");
+            }
+          });
+        }
+      });
+
+      // Clear error on input
+      $("input").on("input", function () {
+        $(this).removeClass("error-input");
+        if (this.id === "name") $(this).attr("placeholder", "Enter your name");
+        if (this.id === "email") $(this).attr("placeholder", "Enter your email");
+      });
+    });
+  </script>
+
+</body>
+</html>
